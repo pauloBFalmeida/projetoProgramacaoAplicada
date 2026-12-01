@@ -13,6 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://devghcyxloprj" path="res://cenas/jogo/UI/ui_jogo.tscn" id="6_0qu2t"]
 [ext_resource type="PackedScene" uid="uid://dvqy4auvlk8jy" path="res://cenas/jogo/comodos/comodo_base.tscn" id="6_0xxu0"]
 [ext_resource type="Script" uid="uid://clq02bmlyliby" path="res://cenas/jogo/adm_tutorial.gd" id="6_r8fqq"]
+[ext_resource type="PackedScene" uid="uid://bridel483yra1" path="res://cenas/menu_inicial/scenes/pause_menu.tscn" id="14_wno68"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0483k"]
+load_path = "res://.godot/imported/opções.png-fc76bd27884dd60debd0093ffe33712e.ctex"
 
 [node name="Jogo" type="Node" unique_id=1130431866]
 script = ExtResource("1_tgo76")
@@ -72,6 +76,15 @@ wheel_zoom_factor = 1.05
 
 [node name="EscolhaCartas" parent="UI/MenuCartas" parent_id_path=PackedInt32Array(1303200733, 2104424329) index="0" unique_id=1321526808 node_paths=PackedStringArray("mundo")]
 mundo = NodePath("../../../Mundo")
+
+[node name="ButtonSair" parent="UI" index="4" unique_id=897918261]
+icon = SubResource("CompressedTexture2D_0483k")
+
+[node name="PauseMenu" parent="UI" unique_id=1085625317 instance=ExtResource("14_wno68")]
+unique_name_in_owner = true
+offset = Vector2(242.22, 124.865)
+scale = Vector2(0.605, 0.605)
+transform = Transform2D(0.605, 0, 0, 0.605, 242.22, 124.865)
 
 [editable path="Mundo/GridComodos"]
 [editable path="UI"]

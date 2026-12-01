@@ -81,7 +81,7 @@ vertical_alignment = 1
 [node name="Versao" type="Label" parent="Header/HBoxContainer" unique_id=723444563]
 layout_mode = 2
 theme_override_font_sizes/font_size = 43
-text = "V 0.0.1"
+text = "V 0.1.0"
 
 [node name="TabsBar" type="HBoxContainer" parent="." unique_id=1259167734]
 custom_minimum_size = Vector2(0, 150)
@@ -157,6 +157,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 66.0
+offset_top = -57.0
+offset_right = -137.0
+offset_bottom = 22.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 30
@@ -340,6 +344,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 43.0
+offset_right = -45.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 30
@@ -378,19 +384,10 @@ size_flags_horizontal = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(-151.125, 1.285)
 offset_transform_scale = Vector2(0.805, 0.805)
-min_value = 0.3
+min_value = 0.1
 max_value = 1.0
 step = 0.05
-value = 0.5
-
-[node name="porBrightness" type="Label" parent="AreaConteudo/PaginaVideo/HBoxContainer2" unique_id=1268245161]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-offset_transform_enabled = true
-offset_transform_position = Vector2(-669.67, 15.09)
-theme_override_font_sizes/font_size = 36
-text = "%"
+value = 1.0
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="AreaConteudo/PaginaVideo" unique_id=2006677785]
 layout_mode = 2
@@ -453,6 +450,24 @@ popup/item_2/id = 2
 popup/item_3/text = "144"
 popup/item_3/id = 3
 
+[node name="LabelAviso" type="Label" parent="." unique_id=353196365]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, -80.055)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 66.0
+offset_top = 343.0
+offset_right = 277.0
+offset_bottom = 370.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.1882353, 1, 0, 1)
+theme_override_font_sizes/font_size = 19
+text = "Configuração Aplicada!"
+horizontal_alignment = 1
+
 [connection signal="pressed" from="Header/HBoxContainer/BtnVoltar" to="." method="_on_btn_voltar_pressed"]
 [connection signal="pressed" from="TabsBar/BtnTabGeral" to="." method="_on_btn_tab_geral_pressed"]
 [connection signal="pressed" from="TabsBar/BtnTabAudio" to="." method="_on_btn_tab_audio_pressed"]
@@ -462,3 +477,6 @@ popup/item_3/id = 3
 [connection signal="value_changed" from="AreaConteudo/PaginaAudio/HBoxContainer3/SliderMusic" to="." method="_on_slider_music_value_changed"]
 [connection signal="value_changed" from="AreaConteudo/PaginaAudio/HBoxContainer4/SliderUi" to="." method="_on_slider_ui_value_changed"]
 [connection signal="toggled" from="AreaConteudo/PaginaAudio/HBoxContainer5/CheckMute" to="." method="_on_check_mute_toggled"]
+[connection signal="value_changed" from="AreaConteudo/PaginaVideo/HBoxContainer2/SliderBrightness" to="." method="_on_slider_brightness_value_changed"]
+[connection signal="toggled" from="AreaConteudo/PaginaVideo/HBoxContainer3/CheckVSync" to="." method="_on_check_v_sync_toggled"]
+[connection signal="item_selected" from="AreaConteudo/PaginaVideo/HBoxContainer4/OptFPS" to="." method="_on_opt_fps_item_selected"]

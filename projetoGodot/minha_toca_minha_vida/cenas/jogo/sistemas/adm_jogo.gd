@@ -20,23 +20,15 @@ const QTD_CARTAS_MAO : int = 4
 @export var carta_comodo_final : CartaRes
 
 @export_group("Settings")
-## Quantidade total de cartas no jogo para avancar para o nivel [br]
-## Key: Ao alcancar essa quantidade, avanca para o nivel que esta no valor dessa key [br]
-## Value: o nivel que sera vai virar [br]
-## Exemplo: 50: 5, ao colocar a 50 carta vai comecar o nivel 5
 @export var nivel_por_qtd_cartas : Dictionary[int, int] = {
 	1: 		1, 
 	10: 	2,
 	30: 	3,
 }
 
-## Dictionary[int, Array]
 var cartas_comodo_por_nivel : Dictionary = {}
-## qual nivel esta atualmente
 var nivel_atual : int = 0
-## Quantidade total de cartas colocadas no tabuleiro
 var cartas_colocadas : int = 0
-## Marca se a carta final foi desbloqueada
 var carta_final_unlocked : bool = false
 
 var cartas_comodo_ate_niveis_atual : Array[CartaRes] = []
@@ -61,7 +53,6 @@ func _ready() -> void:
 	
 	adm_grafo_comodos.grafo.atualizado.connect(atualizar_receber)
 
-
 func iniciar() -> void:
 	cartas_comodo_por_nivel.clear()
 	for carta_res : CartaRes in lista_cartas_comodos.cartas:
@@ -74,14 +65,10 @@ func iniciar() -> void:
 	
 	escolha_cartas.adicionar_carta(carta_comodo_inicial)
 
-# Ao adicionar uma carta
-# -----------------------------------------------------------------------------
-
 func _on_carta_colocada(area: Area2D, carta: CartaRes) -> void:
 	if not _posicionar_comodo(area, carta): return
 	_progredir()
 
-## Retorna se foi possivel adicionar o comodo
 func _posicionar_comodo(area: Area2D, carta: CartaRes) -> bool:
 	grid_comodos.esconder_posicoes()
 	
@@ -93,9 +80,6 @@ func _posicionar_comodo(area: Area2D, carta: CartaRes) -> bool:
 	
 	comodo.ocupar(carta.imagem)
 	return true
-
-# Avancar de nivel
-# -----------------------------------------------------------------------------
 
 func _progredir() -> void:
 	cartas_colocadas += 1
@@ -118,23 +102,13 @@ func _prox_nivel() -> void:
 	
 	avancou_nivel.emit(nivel_atual)
 
-# Verificar final
-# -----------------------------------------------------------------------------
-
-## Retorna true se for o fim de jogo
 func _verificar_fim() -> bool:
-	# nao colocou cartas o suficente
 	if cartas_colocadas < 40:
 		return false
-	
-	# nao tem 30 comodos satisfeitos
 	if grid_comodos.get_comodos_satisfeitos().size() < 30:
 		return false
-	
 	return true
 
-
-## Chamado qnd a carta final for colocada
 func _end_demo() -> void:
 	terminou_jogo.emit()
 
@@ -146,43 +120,33 @@ func atualizar_receber() -> void:
 			if adm_grafo_comodos.is_comodo_satisfeito(comodo.grid_pos):
 				comodo.deixar_satisfeito()
 
-# Sem Cartas
-# -----------------------------------------------------------------------------
-
 func _on_sem_cartas() -> void:
 	if nivel_atual == 4:
-		# a carta ja foi desbloqueada
 		if carta_final_unlocked: return
-		# desbloqueia a carta final
 		escolha_cartas.adicionar_carta(carta_comodo_final)
 		carta_final_unlocked = true
 		liberou_final.emit()
-		
 		escolha_cartas.sem_cartas.connect(_end_demo)
 		return
 	
 	for i in range(QTD_CARTAS_MAO):
-		var _carta : CartaRes = cartas_comodo_ate_niveis_atual.pop_back()
-		
-		while not _carta:
+		if cartas_comodo_ate_niveis_atual.is_empty():
 			_fill_cartas_ate_nivel_atual()
-			_carta = cartas_comodo_ate_niveis_atual.pop_back()
-		
-		escolha_cartas.adicionar_carta(_carta)
-
-# Outros
-# -----------------------------------------------------------------------------
+			
+		var _carta : CartaRes = cartas_comodo_ate_niveis_atual.pop_back()
+		if _carta:
+			escolha_cartas.adicionar_carta(_carta)
 
 func _fill_cartas_ate_nivel_atual() -> void:
 	cartas_comodo_ate_niveis_atual.clear()
-	for _nivel in range(1, nivel_atual+1):
-		# pega as cartas do nivel como 
-		cartas_comodo_ate_niveis_atual += cartas_comodo_por_nivel[_nivel]
+	for _nivel in range(1, nivel_atual + 1):
+		if cartas_comodo_por_nivel.has(_nivel):
+			cartas_comodo_ate_niveis_atual += cartas_comodo_por_nivel[_nivel]
+	
+	if cartas_comodo_ate_niveis_atual.is_empty():
+		cartas_comodo_ate_niveis_atual.append(carta_comodo_inicial)
 	
 	cartas_comodo_ate_niveis_atual.shuffle()
-
-# Mostar Recursos
-# -----------------------------------------------------------------------------
 
 func _mostrar_recursos_comodos(_carta_pega: CartaRes) -> void:
 	var recursos : Array[GerenciadorRecursos.Recurso] = _carta_pega.recurso_recebido.keys()
@@ -206,9 +170,6 @@ func _mostrar_um_recurso(recurso: GerenciadorRecursos.Recurso) -> void:
 		_recurso_qtd[recurso] = qtd
 		comodo.mostrar_recursos(_recurso_qtd)
 
-
-# Mostar informacoes Carta
-# -----------------------------------------------------------------------------
 
 func _mostar_info_carta(_carta: CartaRes) -> void:
 	info_carta.mostrar(_carta)

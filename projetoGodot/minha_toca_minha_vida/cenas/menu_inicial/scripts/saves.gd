@@ -17,16 +17,12 @@ func _ready():
 	add_child(conector)
 	await get_tree().process_frame
 	conector.conectar_botoes(self)
-	
-	
 	_atualizar_slots()
 
 func _unhandled_input(event):
-	if event.is_action_pressed("ui_focus_next"): # Se apertar TAB
+	if event.is_action_pressed("ui_focus_next"):
 		_on_btn_voltar_pressed() 
 		get_viewport().set_input_as_handled()
-
-# ============ ATUALIZAR INTERFACE ============
 
 func _atualizar_slots():
 	btn_slot1.text = SaveManager.info_slot(1)
@@ -44,17 +40,15 @@ func _usar_slot(slot: int):
 	
 	if SaveManager.slot_existe(slot):
 		GameState.dados_carregados = SaveManager.carregar(slot)
+		GameState.carregando_save = true # [ALTERADO] Avisa o jogo que é um save
 		print("Carregando save do slot ", slot)
 	else:
 		GameState.dados_carregados = {}
-		SaveManager.salvar(slot, {
-			"vida": 100,
-			"fase": "inicio",
-			"pos_x": 480,
-			"pos_y": 900
-		})
+		GameState.carregando_save = false # [ALTERADO] Avisa que é jogo novo
 		print("Novo jogo criado no slot ", slot)
 	
+	get_tree().paused = false
+	AudioManager.parar_musica()
 	get_tree().change_scene_to_file(JOGO)
 
 # ============ APAGAR UM SLOT ============
@@ -76,8 +70,8 @@ func _on_confirm_delete_confirmed():
 
 func _on_btn_voltar_pressed():
 	if get_tree().paused:
+		get_parent().get_node("background").show()
 		get_parent().get_node("VBoxContainer").show()
-		get_parent().get_node("ColorRect").show()
 		get_parent().get_node("VBoxContainer/BtnSalvar").release_focus()
 		get_parent().get_node("VBoxContainer/BtnSaves").release_focus()
 		queue_free()

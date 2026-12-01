@@ -12,6 +12,12 @@ const TL_FINAL_DEMO := "timeline_final_demo"
 
 
 func _ready() -> void:
+	# Se for um save, não conecta NENHUM sinal. 
+	# Assim, nem o tutorial de nível, nem o final da demo vão rodar.
+	if GameState.carregando_save or not GameState.dados_carregados.is_empty():
+		return
+
+	# Se for um jogo novo, aí sim conecta tudo normalmente
 	adm_jogo.avancou_nivel.connect(_avanco_nivel)
 	adm_jogo.liberou_final.connect(_liberou_final)
 	adm_jogo.terminou_jogo.connect(_terminou_jogo)
@@ -19,10 +25,8 @@ func _ready() -> void:
 	inicio()
 
 func inicio() -> void:
-	
 	if Dialogic.current_timeline != null:
 		return
-
 	Dialogic.start(TL_INTRO)
 
 func _avanco_nivel(novo_nivel: int) -> void:
@@ -33,8 +37,6 @@ func _avanco_nivel(novo_nivel: int) -> void:
 			Dialogic.start(TL_LV_2)
 		3:
 			Dialogic.start(TL_LV_3)
-		#4:
-			#Dialogic.start(TL_FIM)
 
 func _liberou_final() -> void:
 	Dialogic.start(TL_FIM)

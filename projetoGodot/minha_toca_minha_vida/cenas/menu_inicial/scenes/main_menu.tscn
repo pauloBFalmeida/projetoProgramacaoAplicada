@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://clchghhc7g57k"]
 
 [ext_resource type="Script" uid="uid://dnqqmy32gtwaj" path="res://cenas/menu_inicial/scripts/main_menu.gd" id="1_lgwnu"]
-[ext_resource type="Texture2D" uid="uid://lxcuom43e1pk" path="res://assets/ui/background.jpg" id="2_rcqid"]
+[ext_resource type="Texture2D" uid="uid://d3512eugnjiqt" path="res://assets/ui/backgrounds/Design sem nome (5).png" id="2_mralo"]
 [ext_resource type="Texture2D" uid="uid://bc0vn6hybr5jv" path="res://assets/ui/botoes/inicio.png" id="3_87mgp"]
 [ext_resource type="Texture2D" uid="uid://bbak2dae48d0x" path="res://assets/ui/botoes_pressed/inicio_p.png" id="4_mralo"]
 [ext_resource type="Texture2D" uid="uid://c4h6t7jl62ygj" path="res://assets/ui/botoes_hover/inicio_h.png" id="5_5mqvk"]
@@ -32,10 +32,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -42.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_rcqid")
+texture = ExtResource("2_mralo")
 expand_mode = 1
 stretch_mode = 6
 

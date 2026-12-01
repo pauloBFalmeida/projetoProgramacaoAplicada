@@ -16,6 +16,10 @@ config/features=PackedStringArray("4.7", "Mobile")
 config/icon="uid://dn888543toxf3"
 config/windows_native_icon="res://assets/projeto_icones/icone_win.ico"
 
+[audio]
+
+buses/default_bus_layout="uid://cn01rp7hs5yrv"
+
 [autoload]
 
 GerenciadorRecursos="*uid://bxlepoft2n00h"
@@ -24,6 +28,7 @@ Config="*uid://egccogit756o"
 SaveManager="*uid://dgx5if8xq5q8v"
 AudioManager="*uid://c2gdeule40cga"
 Dialogic="*uid://ds2q0uclmolvu"
+BrightnessLayer="*uid://gmimtgl5iykp"
 
 [dialogic]
 

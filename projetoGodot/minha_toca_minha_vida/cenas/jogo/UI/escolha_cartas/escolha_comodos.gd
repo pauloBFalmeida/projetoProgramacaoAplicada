@@ -101,3 +101,25 @@ func _on_solto_fora(carta_segurada: CartaSegurada) -> void:
 	carta_segurada.queue_free()
 	
 	carta_cancelada.emit()
+
+# ============ CÓDIGOS DO DIOGO (SALVAMENTO) ============
+
+func limpar_mao() -> void:
+	for carta_button in cartas_button_lista:
+		carta_button.queue_free()
+	cartas_button_lista.clear()
+
+func pegar_cartas_na_mao() -> Array:
+	var caminhos = []
+	for carta_button in cartas_button_lista:
+		var carta_res = carta_button.get_carta()
+		if carta_res:
+			caminhos.append(carta_res.resource_path)
+	return caminhos
+
+func restaurar_cartas(caminhos: Array) -> void:
+	limpar_mao()
+	for caminho in caminhos:
+		var carta = load(caminho) as CartaRes
+		if carta:
+			adicionar_carta(carta)

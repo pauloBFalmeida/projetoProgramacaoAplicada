@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bt7yo8yyqd3w5" path="res://cenas/menu_inicial/scripts/credits.gd" id="1_0ctdu"]
 [ext_resource type="Texture2D" uid="uid://cullh5cacya5g" path="res://assets/ui/botoes/voltar.png" id="2_h6acu"]
+[ext_resource type="Texture2D" uid="uid://d3512eugnjiqt" path="res://assets/ui/backgrounds/Design sem nome (5).png" id="2_l0euu"]
 [ext_resource type="Texture2D" uid="uid://cbkfwqk8e6cf4" path="res://assets/ui/botoes_pressed/voltar_p.png" id="3_l0euu"]
 [ext_resource type="Texture2D" uid="uid://c1thkjlwauiks" path="res://assets/ui/botoes_hover/voltar_h.png" id="4_j5kd6"]
 
@@ -14,28 +15,25 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0ctdu")
 
-[node name="Background" type="ColorRect" parent="." unique_id=698064889]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.87828016, 0.9658901, 0.94515127, 1)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1799651644]
+layout_mode = 0
+offset_left = -294.0
+offset_top = -89.0
+offset_right = 1626.0
+offset_bottom = 991.0
+texture = ExtResource("2_l0euu")
 
-[node name="Tiltle" type="Label" parent="." unique_id=1338243449]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -214.5
-offset_top = 18.0
-offset_right = 214.5
-offset_bottom = 142.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.056291588, 0.056291603, 0.056291595, 1)
+[node name="Title" type="Label" parent="." unique_id=1648118438]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 5.0
+offset_right = 1158.0
+offset_bottom = 129.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 90
 text = "CRÉDITOS"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Links" type="VBoxContainer" parent="." unique_id=1695392422]
 layout_mode = 1
@@ -54,8 +52,8 @@ theme_override_constants/separation = 30
 
 [node name="LinkPaulo" type="LinkButton" parent="Links" unique_id=480764983]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.07284246, 0.072842725, 0.07284253, 1)
-theme_override_colors/font_hover_color = Color(0.17254902, 0.3372549, 0.8039216, 1)
+theme_override_colors/font_color = Color(0.9160913, 0.8744417, 0.92996925, 1)
+theme_override_colors/font_hover_color = Color(0.92835605, 0.7603666, 0, 1)
 theme_override_font_sizes/font_size = 50
 text = "Paulo - Programador principal"
 underline = 1
@@ -63,8 +61,8 @@ uri = "https://paulobfalmeida.itch.io/"
 
 [node name="LinkJulia" type="LinkButton" parent="Links" unique_id=1527711713]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.06053035, 0.06053035, 0.060530342, 1)
-theme_override_colors/font_hover_color = Color(0.17254902, 0.3372549, 0.8039216, 1)
+theme_override_colors/font_color = Color(0.91764706, 0.8745098, 0.92941177, 1)
+theme_override_colors/font_hover_color = Color(0.92941177, 0.7607843, 0, 1)
 theme_override_font_sizes/font_size = 50
 text = "Julia - Artista"
 underline = 1
@@ -72,8 +70,8 @@ uri = "https://thebonnie.itch.io/"
 
 [node name="LinkDiogo" type="LinkButton" parent="Links" unique_id=8998887]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.047557496, 0.047557727, 0.04755757, 1)
-theme_override_colors/font_hover_color = Color(0.17254902, 0.3372549, 0.8039216, 1)
+theme_override_colors/font_color = Color(0.91764706, 0.8745098, 0.92941177, 1)
+theme_override_colors/font_hover_color = Color(0.92941177, 0.7607843, 0, 1)
 theme_override_font_sizes/font_size = 50
 text = "Diogo - Programador"
 underline = 1
@@ -81,8 +79,8 @@ uri = "https://diogokurth.itch.io/"
 
 [node name="LinkItch" type="LinkButton" parent="Links" unique_id=1750466039]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.10579171, 0.068745546, 0.02951409, 1)
-theme_override_colors/font_hover_color = Color(0.17254902, 0.3372549, 0.8039216, 1)
+theme_override_colors/font_color = Color(0.91764706, 0.8745098, 0.92941177, 1)
+theme_override_colors/font_hover_color = Color(0.92941177, 0.7607843, 0, 1)
 theme_override_font_sizes/font_size = 50
 text = "Itch.io do Jogo"
 underline = 1

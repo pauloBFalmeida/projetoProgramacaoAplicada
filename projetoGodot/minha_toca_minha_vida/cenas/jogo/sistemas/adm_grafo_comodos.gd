@@ -188,3 +188,26 @@ class GrafoComodos:
 		for nodo: NodoComodo in alterados:
 			nodo.emitir_alterado()
 		atualizado.emit()
+		
+# ============ CÓDIGOS DO DIOGO (SALVAMENTO) ============
+
+func obter_dados_salvamento() -> Array:
+	var dados = []
+	for pos in grafo.comodos:
+		var nodo = grafo.comodos[pos]
+		dados.append({
+			"grid_x": pos.x,
+			"grid_y": pos.y,
+			"carta_path": nodo.carta.resource_path
+		})
+	return dados
+
+func carregar_dados_salvamento(dados: Array) -> void:
+	grafo.comodos.clear()
+	for info in dados:
+		var pos = Vector2i(info["grid_x"], info["grid_y"])
+		var caminho_carta = info["carta_path"]
+		var carta = load(caminho_carta) as CartaRes
+		if carta:
+			grafo.colocar(pos, carta)
+	grafo.atualizado.emit()
